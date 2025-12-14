@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* 游戏信息 */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.player-info {
+    display: flex;
+    gap: 30px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.player-piece {
+    font-size: 24px;
+}
+
+.player1 .player-piece {
+    color: #000;
+}
+
+.player2 .player-piece {
+    color: #fff;
+    text-shadow: 0 0 2px #000;
+}
+
+.game-status {
+    text-align: right;
+}
+
+.status {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2196F3;
+    margin-bottom: 10px;
+}
+
+.result {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* 技能区域 */
+.skills {
+    margin-bottom: 20px;
+}
+
+.skills h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.skill-list {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.skill-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 200px;
+    text-align: left;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-btn:hover {
+    background-color: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.skill-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.skill-name {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.skill-description {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.skill-cooldown {
+    display: block;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* 棋盘区域 */
+.board-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, 30px);
+    grid-template-rows: repeat(15, 30px);
+    gap: 0;
+    background-color: #f3d282;
+    border: 2px solid #8b4513;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #8b4513;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.cell:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.cell:hover::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+}
+
+.cell.occupied:hover::after {
+    display: none;
+}
+
+.cell.occupied {
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+/* 棋子样式 */
+.piece {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.piece.player1 {
+    background-color: #000;
+}
+
+.piece.player2 {
+    background-color: #fff;
+    border: 2px solid #000;
+}
+
+/* 障碍物样式 */
+.obstacle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: #ff5722;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 禁止落子样式（清除技能效果） */
+.forbidden {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    background-color: rgba(255, 0, 0, 0.3);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.5);
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.controls button:hover {
+    background-color: #45a049;
+}
+
+.controls button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.turn-counter {
+    font-size: 16px;
+    font-weight: bold;
+    color: #555;
+    margin-left: 20px;
+}
+
+/* 游戏说明 */
+.instructions {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.instructions h3 {
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.instructions ul {
+    list-style-position: inside;
+    line-height: 1.6;
+    color: #555;
+}
+
+.instructions li {
+    margin-bottom: 8px;
+}
+
+/* 技能使用提示 */
+.skill-usage {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-radius: 5px;
+    color: #856404;
+    font-size: 14px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .game-status {
+        text-align: center;
+    }
+    
+    .skill-list {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .skill-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .board {
+        grid-template-columns: repeat(15, 25px);
+        grid-template-rows: repeat(15, 25px);
+    }
+    
+    .cell {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .piece {
+        width: 20px;
+        height: 20px;
+    }
+}

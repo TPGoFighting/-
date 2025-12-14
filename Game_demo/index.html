@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能五子棋</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>技能五子棋</h1>
+        
+        <!-- 游戏信息 -->
+        <div class="game-info">
+            <div class="player-info">
+                <div class="player player1">
+                    <span class="player-name">玩家</span>
+                    <span class="player-piece">●</span>
+                </div>
+                <div class="player player2">
+                    <span class="player-name">AI</span>
+                    <span class="player-piece">○</span>
+                </div>
+            </div>
+            
+            <div class="game-status">
+                <div class="status" id="status">轮到玩家落子</div>
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+        
+        <!-- 技能区域 -->
+        <div class="skills">
+            <h3>玩家技能</h3>
+            <div class="skill-list">
+                <button class="skill-btn" id="blockSkill" data-skill="block">
+                    <span class="skill-name">阻挡技能</span>
+                    <span class="skill-description">在指定位置放置障碍物</span>
+                    <span class="skill-cooldown" id="blockCooldown">冷却: 3回合</span>
+                </button>
+                <button class="skill-btn" id="removeSkill" data-skill="remove">
+                    <span class="skill-name">清除技能</span>
+                    <span class="skill-description">清除指定位置的棋子</span>
+                    <span class="skill-cooldown" id="removeCooldown">冷却: 5回合</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 棋盘区域 -->
+        <div class="board-container">
+            <div class="board" id="board"></div>
+        </div>
+        
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button id="startBtn">开始游戏</button>
+            <button id="restartBtn">重新开始</button>
+            <div class="turn-counter">回合数: <span id="turnCount">0</span></div>
+        </div>
+        
+        <!-- 游戏说明 -->
+        <div class="instructions">
+            <h3>游戏规则</h3>
+            <ul>
+                <li>玩家执黑棋，AI执白棋，轮流落子</li>
+                <li>先连成五子一线（横、竖、斜）者获胜</li>
+                <li>玩家拥有两种技能，每回合只能使用一次</li>
+                <li>阻挡技能：在空位置放置障碍物，双方都不能落子</li>
+                <li>清除技能：清除指定位置的棋子或障碍物</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
